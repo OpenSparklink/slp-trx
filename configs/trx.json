@@ -1,0 +1,26 @@
+{
+  "frame": {
+    "k": 31, "spread": 16, "code": 0, "shift": 0,
+    "sync": 16, "segments": 1, "cts": 16, "gap": 0,
+    "channel": 60, "band": 500, "sps": 4, "width": 4
+  },
+  "channel": {
+    "seed": 4992, "guard": 3701, "tail": 4227,
+    "range_m": 8.4, "snr_db": 0, "loss_db": 57,
+    "cfo_hz": 117000, "sfo_ppm": 13, "phase_deg": 34,
+    "echoes": [[6.85, -4.0, 76], [17.65, -8, -105]]
+  },
+  "radio": {
+    "bits": 12, "fullscale_v": 0.5, "lna_db": 18,
+    "mixer_loss_db": 9, "vga_db": null,
+    "iq_gain_db": -0.25, "iq_phase_deg": 1.7,
+    "dc_i_mv": 4, "dc_q_mv": -6, "noise_figure_db": 4
+  },
+  "rx": {
+    "min_score": 0.115, "min_agreement": 0.77, "path_floor_db": -15, "max_cfo_hz": 425000,
+    "max_sfo_ppm": 60, "search_ns": 64, "reference": "first"
+  },
+  "ranging": {"a_ppm": -8, "b_ppm": 12, "reply_b_us": 180, "reply_a_us": 240},
+  "stitch": {"channels": [54, 57, 60, 63]},
+  "sensing": {"angle_deg": 61, "spacing_wavelength": 0.5, "events": 32, "period_us": 250, "echo_doppler_hz": 375}
+}

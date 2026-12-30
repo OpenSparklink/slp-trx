@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLP 收发实验室 · 同步、测距与感知</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#132d3b;font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:2px 30px 40px}
+header{background:#0b2a38;color:white}
+.head{max-width:1200px;margin:auto;padding:27px 30px 28px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.logo{color:#8ce9cb;font:600 11px ui-monospace,monospace;letter-spacing:2.6px;display:flex;align-items:center;gap:10px}
+h1,h2,h3,p{margin:0}h1{font-size:28px;font-weight:630;margin:8px 0 2px;line-height:1.4}h2{font-size:18px;font-weight:620}h3{font-size:15px}
+header p{font-size:13px;color:#bdd2dc}#tag{font-size:13px;padding:7px 13px;border:1px solid #387381;border-radius:6px;color:#b4f2dc;white-space:nowrap}
+section,.metrics{margin-top:17px;background:white;border:1px solid #dbe3e7;border-radius:13px;min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));padding:16px 0}
+.kpi{padding:0 21px;border-right:1px solid #e2e9ed}.kpi:last-child{border-right:0}
+.kpi b{font-size:27px;font-weight:620;display:block;line-height:1.5;letter-spacing:-.8px}.kpi b small{font-weight:500;font-size:13px;letter-spacing:0}
+small,.muted,p{color:#526c78;font-size:13px}
+.pad{padding:20px 23px}
+.row,#nav,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row{justify-content:space-between}
+#nav{gap:5px;padding:13px 18px;border-bottom:1px solid #e1e9ec}
+button{font:inherit;font-weight:500;font-size:13px;border:0;color:#324f5e;background:white;border-radius:6px;padding:7px 14px;cursor:pointer}
+button:hover{background:#e8f3f3}button[aria-pressed=true]{background:#0e5260;color:white}
+#view{display:grid;grid-template-columns:minmax(0,1fr) 284px}.box{min-width:0;padding:18px 22px}
+aside{padding:20px;background:#f6f9fa;border-left:1px solid #dbe3e7;border-bottom-right-radius:13px}
+aside p,section p{margin:6px 0 9px}
+aside .row{padding:9px 0;border-bottom:1px solid #dde7eb;font-size:13px}
+aside .row:last-child{border:0}
+strong{font-weight:610}#chart{position:relative}canvas{width:100%;height:320px;display:block;touch-action:pan-y}
+#tip{position:absolute;top:28px;background:#0b2a38ee;color:white;border-radius:7px;padding:8px 13px;pointer-events:none;font-size:12px;white-space:pre}
+.legend{font-size:12px;min-height:24px;gap:14px}.legend i{display:inline-block;width:14px;height:3px;margin:0 6px 3px 0}
+.double{display:grid;grid-template-columns:1fr 1fr;gap:17px}.double>section{min-width:0}
+.scroll{overflow:auto;max-width:100%}table{margin:7px 0 0;border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid #e4ebee}th{font-size:12px;font-weight:500;color:#526c78}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}
+.good{color:#00746b}.alert{color:#ad5023}.chip{font-size:12px;color:#00655d;background:#e0f4ef;padding:4px 10px;border-radius:5px}
+.method{background:#eff7f7;margin:12px 0 0;padding:11px 14px;border-left:3px solid #168783;border-radius:0 5px 5px 0;font-size:13px}
+td.bar{background:linear-gradient(to right,#dcf3ed var(--rate),transparent var(--rate))}
+summary{font-weight:600;cursor:pointer}pre{max-height:420px;overflow:auto;font-size:12px}footer{font-size:12px;color:#556e79;padding:15px 3px}
+[hidden]{display:none!important}
+@media(max-width:950px){#view,.double{grid-template-columns:1fr}.double{gap:0}aside{border:0;border-top:1px solid #dbe3e7}.metrics{grid-template-columns:1fr 1fr;row-gap:15px}.kpi:nth-child(even){border:0}}
+@media(max-width:620px){.head{padding:19px 16px;display:block}#tag{display:inline-block;margin-top:12px;font-size:12px;padding:3px 8px}h1{font-size:22px}main{padding:0 10px 20px}.kpi{padding:0 13px}.kpi b{font-size:22px}small{font-size:12px}button{padding:6px 9px}.box,.pad,aside{padding:14px}#nav{padding:10px}h2{font-size:16px}th,td{padding:7px}.legend{font-size:11px}canvas{height:280px}}
+</style>
+<header><div class="head"><div>
+<div class="logo"><svg width="45" height="19" viewBox="0 0 45 19"><path d="M0 10H8L13 3L20 17L27 1L33 10H45" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>SPARKLINK　/　SLP</div>
+<h1>超宽带收发与定位</h1><p id="sub"></p></div><span id="tag"></span></div></header>
+<main>
+<div class="metrics" id="kpis"></div>
+<section id="scope"><div id="nav"></div><div id="view">
+<div class="box"><div class="row"><h2 id="name"></h2><small id="detail"></small></div><p id="caption"></p>
+<div class="legend" id="legend"></div><div id="chart"><canvas id="wave"></canvas><div hidden id="tip"></div></div></div>
+<aside id="facts"></aside></div></section>
+<div id="below"></div>
+<section class="pad"><details><summary>本次配置与原始指标</summary><pre id="json"></pre></details></section>
+<footer>离线处理 · 普通测量模式 · 时间戳取首个 CTS 符号的首个码片起点。结果不代表实板精度或认证结论。</footer>
+</main>
+<script id="data" type="application/json">@@PAYLOAD@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),M=D.summary,F=M.frame,R=M.rx,T=M.ranging,A=M.analog;
+const fix=(v,d=2)=>v==null?'—':Number(Number(v).toFixed(d)).toFixed(d),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const titleMap={ring:'二极管环',macro:'行为混频器',kaiser:'Kaiser 参考',gtx:'GTX 解析模型',wired:'有线电路',external:'外部 I/Q'};
+const source=titleMap[M.source],live=R&&R.status==='locked';
+$('sub').textContent=source+'　·　信道 '+F.channel+'　·　'+fix(M.fc_hz/1e9,4)+' GHz　·　'+fix(M.fs_hz/1e9,4)+' GSa/s　·　K='+F.k+'　L='+F.spread;
+$('tag').textContent=live?'●　已锁定　'+R.accepted_symbols+' / '+R.active_symbols+' 个符号':R?'未锁定　'+R.status:'离线仿真　/　'+M.action;
+$('json').textContent=JSON.stringify(M,null,2);
+const cards=[];
+function kpi(k,v,u,n){cards.push('<div class="kpi"><small>'+k+'</small><b>'+v+' <small>'+u+'</small></b><small>'+n+'</small></div>')}
+if(T&&T.status==='locked') kpi('三消息测距',fix(T.three_m,3),'m','设定距离 '+fix(M.target_m,2)+' m');
+if(live){
+ kpi('载波频偏',fix(R.cfo_hz/1000,3),'kHz',M.channel?'注入 '+fix(M.channel.cfo_hz/1000,2)+' kHz':'估计相位斜率');
+ kpi('采样时钟偏差',fix(R.sfo_ppm,2),'ppm',M.channel?'注入 '+fix(M.channel.sfo_ppm,2)+' ppm':'符号间隔拟合');
+ kpi('极性判错',R.sign_errors,'/ '+R.pulse_count,'非零码片极性核对');
+}
+if(M.aoa?.status==='locked')kpi('到达角',fix(M.aoa.angle_deg,2),'°','相对天线基线');
+if(!cards.length){
+ kpi('帧长',fix(M.duration_us,3),'μs','单个测量帧');
+ kpi('同步符号',F.sync,'','普通测量模式');
+ kpi('CTS 符号',F.cts*F.segments,'',F.segments+' 个子片段');
+}
+$('kpis').innerHTML=cards.join('');
+const green='#007b79',orange='#c96821',purple='#6652b8',gray='#56717b',dark='#123646';
+const line=(k,v)=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>';
+const table=(header,rows)=>'<div class="scroll"><table><thead><tr>'+header.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>typeof v==='string'&&v.startsWith('<td')?v:'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const block=(t,p,h)=>'<section class="pad"><h2>'+t+'</h2><p>'+p+'</p>'+h+'</section>';
+const note=x=>'<div class="method">'+x+'</div>';
+const panels=[];
+function add(tab,title,help,x,y,lines,facts,more,heat=null){panels.push({tab,title,help,x,y,lines,facts,more,heat})}
+const series=(name,color,xy)=>({name,color,xy});
+if(D.cir){
+ const max=Math.max(...D.cir.map(v=>Math.hypot(v[1],v[2])));
+ const data=D.cir.map(v=>[v[0],Math.max(-55,20*Math.log10(Math.hypot(v[1],v[2])/max))]);
+ add('多径','信道冲激响应',(F.segments?'CTS':'同步')+' 符号经频偏和时钟校正后相干累加。以最强径幅度为 0 dB，路径表以首径为时间原点。','相对'+(M.thresholds.reference==='first'?'首径':'最强径')+'时延 / ns','相对幅度 / dB',
+ [series('匹配滤波',green,data),series('检出路径',orange,R.paths.map(a=>[a.delay_ns-(M.thresholds.reference==='first'?0:R.first_to_peak_ns),a.relative_db]))],
+ '<h3>可分辨路径</h3>'+table(['路径','ns','dB'],R.paths.map((a,i)=>[i===0?'首径':i+1,fix(a.delay_ns,3),fix(a.relative_db,2)]))+
+ line('首径至最强径',fix(R.first_to_peak_ns,2)+' ns')+line('相关分数',fix(R.score,4))+'<p>首径检测受带宽、相对门限和多径间隔限制。未分辨的相邻回波可能使峰位偏移。</p>',R.paths.length+' 条路径');
+}
+if(D.signal){
+ const i=D.signal[0],q=D.signal[1];
+ add('采样','首个符号的复基带','显示'+(live?'接收机估计的帧起点':'记录起点')+'之后的样本。移动指针读取同相和正交幅度。','时间 / ns','幅度 / 文件单位',
+ [series('I',green,i.map((v,j)=>[j*1e9/M.fs_hz,v])),series('Q',purple,q.map((v,j)=>[j*1e9/M.fs_hz,v]))],
+ '<h3>接收条件</h3>'+line('信号源',source)+line('码字索引',F.code)+line('每码片采样',F.sps)+line('带宽档位',F.band+' MHz')+
+ (M.adc?line('ADC 位宽',M.adc.bits+' bit')+line('VGA 增益',fix(M.adc.gain_db,1)+' dB')+line('削顶比例',fix(M.adc.clipped_pct,4)+'%')+line('输入信噪比',fix(M.adc.snr_db,1)+' dB'):''),
+ i.length+' 个采样点');
+}
+if(D.tracks){
+ add('同步','符号相关与时钟跟踪','按实际符号序号显示，每个点对应一次归一化相关。空闲间隔没有观测值。','符号序号','相关分数',
+ [series('同步',green,D.tracks.filter(v=>v[0]<F.sync).map(v=>[v[0],v[2]])),series('CTS',purple,D.tracks.filter(v=>v[0]>=F.sync).map(v=>[v[0],v[2]]))].filter(z=>z.xy.length),
+ '<h3>接收时间戳</h3>'+line('帧首 / 样点',fix(R.frame_sample,3))+line('首个 CTS / 样点',fix(R.first_cts_sample,3))+line('符号周期 / 样点',fix(R.symbol_samples,4))+line('同步平均分数',fix(R.sync_score,4))+line('CTS 平均分数',fix(R.cts_score,4))+line('码片一致性',fix(R.agreement,4))+'<p>以文件首个采样点为零。单端到达时间需要已知发射时基和群时延才能换算距离。</p>',R.active_symbols+' 个符号');
+ add('极性','有效码片判决','将最强径上的有效采样按共同增益归一化，比较正负号。全部码片保存在 pulses.csv。','脉冲序号','归一化同相幅度',
+ [series('正码片',green,D.pulses.map((a,j)=>[j,a[3],a[2]]).filter(v=>v[2]>0)),series('负码片',orange,D.pulses.map((a,j)=>[j,a[3],a[2]]).filter(v=>v[2]<0))].filter(z=>z.xy.length),
+ '<h3>判决统计</h3>'+line('非零码片',R.pulse_count)+line('极性判错',R.sign_errors)+line('判错率',fix(100*R.sign_errors/R.pulse_count,3)+'%')+'<p>这项指标检查已知测量序列的极性。测量帧不承载自定义用户数据。</p>', '显示前 '+D.pulses.length+' 个脉冲');
+}
+if(D.rangeDoppler){
+ const m=M.doppler;
+ add('时延–多普勒','回波与运动频率','首径提供公共相位参考，消除静态分量后沿多帧时间轴加窗变换。横轴为额外传播时延。','相对首径时延 / ns','多普勒频率 / Hz',[],
+ '<h3>最强动态回波</h3>'+line('时延',fix(m.delay_ns,3)+' ns')+line('多普勒频率',fix(m.doppler_hz,1)+' Hz')+line('设定频移',M.sense_truth.echo_doppler_hz+' Hz')+line('频率分辨率',fix(m.bin_hz,1)+' Hz')+
+ '<p>假设首径稳定，第一条回波具有指定的帧间相移。未将频移强行换算为运动速度。</p><div style="height:9px;background:linear-gradient(90deg,#0a2436,#08787d,#64d4b9,#fff0a4)"></div><div class="row"><small>−45 dB</small><small>0 dB</small></div>',m.events+' 帧',D.rangeDoppler);
+}
+if(D.multi){
+ const st=M.stitch;
+ add('信道拼接','多信道相对冲激响应','逐信道接收，以首径作相位和时延参考，按重叠频带加权合并。此图使用单独的 '+titleMap[st.source]+' 信号源。','相对首径时延 / ns','归一化幅度 / dB',
+ [series('跨信道合并',green,D.multi.map(v=>[v[0],Math.max(-60,v[1])]))],
+ '<h3>拼接条件</h3>'+line('信道',st.channels.join(' / '))+line('频率跨度',fix(st.span_mhz,1)+' MHz')+line('有效频点',st.occupied_bins+' / '+st.bins)+line('频率步进',fix(st.bin_hz/1e6,1)+' MHz')+'<p>相对时延依赖跨信道稳定的首径和静态反射环境。频率跨度包含多个先后测量的信道。</p>',st.channels.length+' 个信道');
+}
+if(D.wired){
+ const a=A['1'],b=A.frame;
+ add('收发电路','有线回环的 I/Q 电压','4 UI 二极管环发射端经 45 dB 衰减接入接收前端。此处显示独立的 1 ps 步长短网表结果。','瞬态时间 / ns','ADC 端电压 / mV',
+ [series('I',green,D.wired.map(v=>[v[0],v[1]])),series('Q',purple,D.wired.map(v=>[v[0],v[2]]))],
+ '<h3>三个脉冲的电压峰值</h3>'+a.peak_mv.map((x,j)=>line(['正脉冲 1','负脉冲','正脉冲 2'][j],fix(x,3)+' mV')).join('')+
+ (b?line('整帧接收',b.status)+line('估计频偏',fix(b.cfo_hz/1000,3)+' kHz')+line('判错',b.sign_errors+' / '+b.pulse_count):'')+'<p>接收机采用等效电路，射频增益、混频与相位不平衡由模型设定。</p>', 'ngspice');
+}
+let index=0;
+function draw(){
+ if(!panels.length){$('scope').hidden=true;return}
+ const a=panels[index],el=$('wave'),tip=$('tip'),dpr=window.devicePixelRatio||1;
+ $('name').textContent=a.title;$('caption').textContent=a.help;$('detail').textContent=a.more;
+ $('facts').innerHTML=a.facts;tip.hidden=true;
+ $('legend').innerHTML=a.lines.map(r=>'<span><i style="background:'+r.color+'"></i>'+r.name+'</span>').join('');
+ [...$('nav').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
+ const w=el.clientWidth,h=el.clientHeight,ctx=el.getContext('2d');
+ el.width=w*dpr;el.height=h*dpr;ctx.scale(dpr,dpr);
+ const l=50,r=w-13,t=24,b=h-46;
+ let xs,ys;
+ if(a.heat){xs=a.heat.delay_ns;ys=a.heat.freq_hz}
+ else {xs=a.lines.flatMap(s=>s.xy.map(z=>z[0]));ys=a.lines.flatMap(s=>s.xy.map(z=>z[1]))}
+ const x0=Math.min(...xs),x1=Math.max(...xs),xspan=Math.max(x1-x0,1e-12);
+ let y0=Math.min(...ys),y1=Math.max(...ys);
+ if(!a.heat){const pad=Math.max(1e-6,(y1-y0)*.08);y0-=pad;y1+=pad}
+ const x=k=>l+(k-x0)*(r-l)/xspan,y=k=>b-(k-y0)*(b-t)/(y1-y0);
+ ctx.lineWidth=1;ctx.font='11px -apple-system,BlinkMacSystemFont,sans-serif';ctx.fillStyle=gray;
+ const label=(str,X,Y,align)=>{ctx.textAlign=align;ctx.fillText(str,X,Y)};
+ label(a.y,l,14,'left');label(a.x,(l+r)/2,h-6,'center');
+ const grid=(x,y,u,v)=>{ctx.strokeStyle='#dfebed';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()};
+ const nt=w<475?4:7;
+ for(let k=0;k<=nt;k++){
+   const v=x0+k*xspan/nt;
+   grid(x(v),t,x(v),b);label(fix(v,xspan>150?0:1),x(v),b+18,k===nt?'right':k===0?'left':'center');
+ }
+ for(let k=0;k<=5;k++){
+   const v=y0+(y1-y0)*k/5;grid(l,y(v),r,y(v));
+   label(fix(v,y1-y0>9?0:y1-y0<.12?3:2),l-7,y(v)+4,'right');
+ }
+ if(a.heat){
+   const colors=[[10,36,54],[8,120,125],[100,212,185],[255,240,164]];
+   const u=(r-l)/xs.length,v=(b-t)/ys.length;
+   a.heat.db.forEach((row,j)=>row.forEach((db,i)=>{
+     let z=Math.min(2.9999,Math.max(0,3+db/15)),k=Math.floor(z);
+     const rgb=colors[k].map((q,n)=>Math.round(q+(colors[k+1][n]-q)*(z-k)));
+     ctx.fillStyle='rgb('+rgb.join(',')+')';ctx.fillRect(l+i*u,b-(j+1)*v,u+.6,v+.6);
+   }));
+ }else{
+   a.lines.forEach(s=>{
+     const dot=s.name==='检出路径'||a.tab==='极性';
+     ctx.lineWidth=a.tab==='采样'||a.tab==='收发电路'?1.2:1.9;ctx.strokeStyle=s.color;ctx.fillStyle=s.color;
+     ctx.beginPath();
+     s.xy.forEach(([u,v],k)=>{if(dot||k===0||a.tab==='同步'&&u>s.xy[k-1][0]+1)ctx.moveTo(x(u),y(v));else ctx.lineTo(x(u),y(v))});
+     ctx.stroke();
+     if(dot||a.tab==='同步')s.xy.forEach(([u,v])=>{ctx.beginPath();ctx.arc(x(u),y(v),a.tab==='多径'?4:2.25,0,Math.PI*2);ctx.fill()});
+   });
+ }
+ el.onpointermove=e=>{
+   const X=e.clientX-el.getBoundingClientRect().left,Y=e.clientY-el.getBoundingClientRect().top;
+   if(X<l||X>r||Y>b||Y<t){tip.hidden=true;return}
+   const xi=(X-l)/(r-l),u=x0+xspan*xi;
+   if(a.heat){
+     const i=Math.min(xs.length-1,Math.floor(xi*xs.length)),j=Math.min(ys.length-1,Math.floor((b-Y)/(b-t)*ys.length));
+     tip.textContent=fix(xs[i],3)+' ns　'+ys[j]+' Hz\n'+fix(a.heat.db[j][i],1)+' dB';
+   }else{
+     tip.textContent=a.lines.map(s=>{
+       const best=s.xy.reduce((prev,v)=>Math.abs(v[0]-u)<Math.abs(prev[0]-u)?v:prev);
+       if(Math.abs(best[0]-u)/xspan>.04)return '';
+       return s.name+'　'+fix(best[0],2)+' → '+fix(best[1],4)
+     }).filter(Boolean).join('\n')||fix(u,2)
+   }
+   tip.hidden=false;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,X>w/2?X-10-tip.offsetWidth:X+10))+'px';
+ };
+ el.onpointerleave=()=>tip.hidden=true;
+}
+panels.forEach((p,i)=>{let b=document.createElement('button');b.textContent=p.tab;b.onclick=()=>{index=i;draw()};$('nav').append(b)});
+let html='';
+if(R&&!live)html+=block('未接受该帧',R.status,'接收机未通过帧完整性或相关判据。本次不输出有效距离。');
+if(T?.status==='locked'){
+ const compare=[['两消息',T.two_m],['两消息 · 频偏校正',T.two_corrected_m],['三消息',T.three_m]];
+ html+='<div class="double">'+block('双向测距','两端时钟独立计时，三次接收分别进行帧捕获。',table(['方法','距离 / m','误差 / cm'],compare.map(([n,v])=>[n,fix(v,4),fix((v-M.target_m)*100,3)]))+note('参考距离 '+fix(M.target_m,2)+' m。仿真按已知链路时延校准。硬件需另测天线、收发链及时间戳延迟。'))+
+ block('事件时间线','每条消息以首个 CTS 码片为时间基准。两端本地时钟原点不同。',table(['路径','TX / ms','RX / ms','频偏 / kHz'],T.legs.map(z=>[z.direction,fix(z.tx_s*1e3,6),fix(z.rx_s*1e3,6),fix(z.cfo_hz/1e3,3)]))+note('三消息单程传播时延 '+fix(T.three_tof_ns,4)+' ns。'))+'</div>';
+}else if(T)html+=block('测距中止',T.status,'第 '+T.failed_leg+' 条消息未通过接收校验。');
+if(M.sweep){
+ html+=block('随机信道与噪声测试','各档分别独立运行有信号和纯噪声测试。误差由具有共享触发基准的单程测试计算，仅对已锁定样本统计。',table(['信噪比 / dB','已锁定','30 cm 内','纯噪声误锁','中位绝对误差 / cm','P95 / cm','频偏 RMS / Hz'],M.sweep.map(z=>[z.snr_db,'<td class="bar" style="--rate:'+100*z.locked/z.trials+'%">'+z.locked+' / '+z.trials+'</td>',z.within_30cm+' / '+z.trials,z.false_alarm+' / '+z.trials,fix(z.median_abs_cm,2),fix(z.p95_abs_cm,2),fix(z.cfo_rms_hz,1)])));
+}
+if(M.sources){
+ html+=block('发射波形对比','同一组噪声、频偏和多径参数下的接收结果。单程距离依赖共同触发基准。',table(['信号源','状态','相关分数','极性错误','频偏误差 / Hz','单程误差 / cm'],Object.entries(M.sources).map(([name,z])=>[titleMap[name],z.status,fix(z.score,4),z.sign_errors??'—',fix(z.cfo_error_hz,1),fix(z.error_cm,3)])));
+}
+if(M.rtl||A){
+ const h=M.rtl;
+ html+='<div class="double">';
+ if(h)html+=block('定点 RTL 校验',h.version+'　·　仿真包含输入停顿和帧边界',line('每路发送字',h.tx_words)+line('接收相关位置',h.rx_lags)+line('数值不一致',h.mismatches)+note('只覆盖双路字流和复相关器。精同步、频偏估计和测距由 Python 完成。'));
+ if(A)html+=block('独立电路回环','50 Ω 端口，固定 4 UI、7.9872 GHz，接收端本振低 120 kHz。',line('1 ps · 正脉冲峰值',fix(A['1'].peak_mv[0],4)+' mV')+line('2 ps · 正脉冲峰值',fix(A['2'].peak_mv[0],4)+' mV')+(A.frame?line('整帧记录点数',A.frame.rows.toLocaleString())+note('整帧 '+A.frame.status+'，频偏估计 '+fix(A.frame.cfo_hz,2)+' Hz。'):note('本次只求解短脉冲。')));
+ html+='</div>';
+}
+if(M.stitch&&M.stitch.status!=='ok')html+=block('信道拼接失败',M.stitch.status,'信道 '+M.stitch.failed_channel+' 未锁定。');
+if(M.aoa&&!M.sense_truth)html+=block('双通道接收','两路采样需共用时钟并提前完成相位和时延校准。',line('通道相干度',fix(M.aoa.coherence,4))+line('状态',M.aoa.status)+line('相位差',fix(M.aoa.phase_deg)+'°'));
+if(M.sense_truth)html+=block('阵列与感知条件','两路接收通道共用本振。角度按天线基线定义，默认间距为半波长。',line('入射角设定 / 估计',fix(M.sense_truth.angle_deg)+'° / '+fix(M.aoa?.angle_deg)+'°')+line('测量事件周期',M.sense_truth.period_us+' μs')+line('动态回波',M.doppler?.status==='ok'?fix(M.doppler.doppler_hz,1)+' Hz':M.doppler?.status));
+$('below').innerHTML=html;
+draw();window.addEventListener('resize',draw);
+</script>
+</html>

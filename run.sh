@@ -6,6 +6,8 @@ for py in "${SLP_PYTHON:-$base/.venv/bin/python3}" python3 "$HOME/.cache/codex-r
     if "$py" -B -c 'import numpy' >/dev/null 2>&1; then
         export PYTHONPATH="$base${PYTHONPATH:+:$PYTHONPATH}"
         case "${1:-}" in
+            trx) shift; exec "$py" -B -m slp_trx "$@" ;;
+            tx|rx|demo|range|sense|stitch|matrix|sweep|rtl|analog|all|check) exec "$py" -B -m slp_trx "$@" ;;
             --test) shift; exec "$py" -B -m unittest discover -s "$base/tests" "$@" ;;
             --verify) shift; exec "$py" -B -m slp_tx.verify "$@" ;;
             --package) shift; exec "$py" -B "$base/tools/package.py" "$@" ;;

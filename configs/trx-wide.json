@@ -1,0 +1,4 @@
+{
+  "frame": {"k": 63, "spread": 8, "code": 2, "shift": 3, "sync": 16, "segments": 2, "gap": 12, "band": 1300, "sps": 8},
+  "channel": {"cfo_hz": -202000, "sfo_ppm": -18, "snr_db": 4}
+}

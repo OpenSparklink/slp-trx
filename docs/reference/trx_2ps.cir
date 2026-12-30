@@ -1,0 +1,126 @@
+SLP TX / ring / RTL positions 13 to 15 / 4 UI
+* Zero-referenced open circuit Thevenin sources, unused legs terminated
+* Input voltages are changes from idle, not DC common-mode levels.
+.options method=trap reltol=5e-5 abstol=1e-11 vntol=1e-8 numdgt=12
+.temp 25
+VA srca 0 dc 0 ac 1 PWL(0 0 1.549483974359e-08 0 1.555483974359e-08 0.8 1.6496442307692e-08 0.8 1.6556442307692e-08 0 7.9597403846154e-08 0 7.9657403846154e-08 0.8 8.0599006410256e-08 0.8 8.0659006410256e-08 0 1.0712820512821e-07 0)
+VB srcb 0 dc 0 PWL(0 0 4.7566121794872e-08 0 4.7626121794872e-08 -0.7863030984 4.8567724358974e-08 -0.7863030984 4.8627724358974e-08 0 1.0712820512821e-07 0)
+Ean inva 0 srca 0 -1
+Ebp invb 0 srcb 0 -1
+Ran inva an 50
+Rta an 0 50
+Rbp invb bp 50
+Rtb bp 0 50
+Rsa srca qa 50
+Caca qa ua 100n
+Resa ua wa 0.05
+Lesa wa ap 0.4n
+Rya ap star 16.66666666667
+Rsb srcb qb 50
+Cacb qb ub 100n
+Resb ub wb 0.05
+Lesb wb bn 0.4n
+Ryb bn star 16.66666666667
+Ryc star comb 16.66666666667
+* LCLCL, fixed-frequency loss fit for 0603HP
+Rdc0 comb a0 0.72
+Rskin0 a0 b0 3.794733192202
+Llp0 b0 p0 120n
+Cpar0 a0 d0 3.8e-14
+Rpar0 d0 p0 40
+Rc1 p0 e1 0.06
+Lc1 e1 f1 0.3n
+Clp1 f1 0 18p
+Rdc2 p0 a2 0.24
+Rskin2 a2 b2 1.486270500279
+Llp2 b2 p2 47n
+Cpar2 a2 d2 4.7e-14
+Rpar2 d2 p2 20
+Rc3 p2 e3 0.06
+Lc3 e3 f3 0.3n
+Clp3 f3 0 13p
+Rdc4 p2 a4 0.066
+Rskin4 a4 b4 0.5786968118108
+Llp4 b4 shaped 18n
+Cpar4 a4 d4 6.4e-14
+Rpar4 d4 shaped 10
+Rifa shaped 0 292.4021796403
+Rifb shaped ifp 17.61479400597
+Rifc ifp 0 292.4021796403
+VLO inj 0 sin(0 1.4158915687683 7987200000 0 0 0)
+Rlo inj lo 50
+Elp lp 0 lo 0 1.0
+Eln ln 0 lo 0 -1.0
+Flp lo 0 Elp -1.0
+Fln lo 0 Eln 1.0
+Erp rp ifp mix 0 1.0
+Ern rn ifp mix 0 -1.0
+Frp mix 0 Erp -1.0
+Frn mix 0 Ern 1.0
+* SMS7621 junction data, Table 5, with assumed 0.45 nH lead per branch
+.model dm d(is=4e-8 rs=12 n=1.05 tt=10p cjo=.1p m=.35 eg=.69 xti=2 fc=.5 bv=3 ibv=10u vj=.51 tnom=25)
+.model dx d(is=4e-8 rs=12.24 n=1.05 tt=10p cjo=0.10200000000000001p m=.35 eg=.69 xti=2 fc=.5 bv=3 ibv=10u vj=.51 tnom=25)
+Lpkg1 lp m1 .45n
+D1 m1 rp dm
+Lpkg2 rp m2 .45n
+D2 m2 ln dm
+Lpkg3 ln m3 .45n
+D3 m3 rn dm
+Lpkg4 rn m4 .45n
+D4 m4 lp dx
+Rrfa mix 0 292.4021796403
+Rrfb mix feed 17.61479400597
+Rrfc feed 0 292.4021796403
+* Band-pass resonator equivalents, finite Q. NOT individual RF BOM values.
+Rr1 feed x1 2.852571428571
+Lr1 x1 x2 3.978873577297e-09
+Cr1 x2 mid 9.979091489536e-14
+Lr2 mid 0 1.247386436192e-10
+Cr2 mid 0 3.183098861838e-12
+Rr2 mid 0 438.2011217949
+Rr3 mid x3 2.852571428571
+Lr3 x3 x4 3.978873577297e-09
+Cr3 x4 rf 9.979091489536e-14
+Rload rf 0 50
+
+* Wired link: 45 dB loss. RX series resonator terminated in 50 ohms.
+Epath rxopen 0 rf 0 0.011246826503806982
+Rrx rxopen rx1 50
+Lrx rx1 rx2 7.957747154594767e-09
+Crx rx2 ant 4.989545744767881e-14
+Rant ant 0 50
+* Soft limiting LNA at +18 dB loaded gain, 0.45 V peak limiting voltage.
+Blna lna 0 V=0.45*tanh(17.65173854942848*v(ant))
+* I/Q LO frequency offset +120 kHz as seen in the downconverted tone.
+Vrcos rxcos 0 SIN(0 1 7987080000.0 0 0 90)
+Vrnsin rxnsin 0 SIN(0 1 7987080000.0 0 0 181.7)
+* Matched product mixer, 3rd order Butterworth IF, gain stage and ADC input.
+Bmixi bbi 0 V=1.4192535569343019*v(lna)*v(rxcos)
+Rmixi bbi srci 50
+Lif1i srci ji 1.8724110951987686e-08
+Cifi ji 0 1.497928876159015e-11
+Lif2i ji ifi 1.8724110951987686e-08
+Rifi ifi 0 50
+Evgai drivei 0 ifi 0 39.810717055349734
+Radci drivei rxi 10
+Cadci rxi 0 2p
+Rbiasi rxi 0 10000
+* Matched product mixer, 3rd order Butterworth IF, gain stage and ADC input.
+Bmixq bbq 0 V=1.3789864262925975*v(lna)*v(rxnsin)
+Rmixq bbq srcq 50
+Lif1q srcq jq 1.8724110951987686e-08
+Cifq jq 0 1.497928876159015e-11
+Lif2q jq ifq 1.8724110951987686e-08
+Rifq ifq 0 50
+Evgaq driveq 0 ifq 0 39.810717055349734
+Radcq driveq rxq 10
+Cadcq rxq 0 2p
+Rbiasq rxq 0 10000
+.control
+set wr_singlescale
+set numdgt=13
+tran 2p 106n 0 2p
+wrdata nodes.dat v(rf) v(ant) v(lna) v(rxi) v(rxq)
+quit
+.endc
+.end

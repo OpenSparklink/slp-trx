@@ -1,0 +1,116 @@
+{
+  "action": "rtl",
+  "source": "kaiser",
+  "frame": {
+    "k": 63,
+    "spread": 8,
+    "code": 2,
+    "shift": 3,
+    "sync": 16,
+    "segments": 2,
+    "cts": 16,
+    "gap": 12,
+    "channel": 60,
+    "band": 1300,
+    "sps": 8,
+    "width": 4
+  },
+  "fs_hz": 3993600000.0,
+  "fc_hz": 7987200000.0,
+  "thresholds": {
+    "min_score": 0.115,
+    "min_agreement": 0.77,
+    "path_floor_db": -15,
+    "max_cfo_hz": 425000,
+    "max_sfo_ppm": 60,
+    "search_ns": 64,
+    "reference": "first"
+  },
+  "duration_us": 60.57692307692307,
+  "rx": {
+    "status": "locked",
+    "score": 0.693156787140142,
+    "agreement": 0.9998336314713057,
+    "cfo_hz": -202022.5088223495,
+    "sfo_ppm": -18.02426253239009,
+    "frame_sample": 3812.898169058931,
+    "strongest_sample": 3812.898169058931,
+    "first_cts_sample": 68323.73538783444,
+    "symbol_samples": 4031.9273261734693,
+    "first_to_peak_ns": 0.0,
+    "paths": [
+      {
+        "delay_ns": 0.0,
+        "relative_db": -9.643274665532871e-16,
+        "i": -0.11339986193963521,
+        "q": 0.32571761228964713
+      },
+      {
+        "delay_ns": 6.851374287834761,
+        "relative_db": -3.975459637388103,
+        "i": -0.21728871462541,
+        "q": -0.020233676541136583
+      },
+      {
+        "delay_ns": 17.649458547002375,
+        "relative_db": -7.960104724051497,
+        "i": 0.13755877582933726,
+        "q": 0.010203221853574864
+      }
+    ],
+    "sign_errors": 0,
+    "pulse_count": 3024,
+    "active_symbols": 48,
+    "accepted_symbols": 48,
+    "gain": 0.3392884001452805,
+    "sync_score": 0.7540222520253461,
+    "cts_score": 0.7525640484026141
+  },
+  "adc": {
+    "gain_db": 67.46107126986148,
+    "clipped_pct": 0.0,
+    "bits": 12,
+    "signal_dbm": -90.50811768323784,
+    "snr_db": 4.0,
+    "filter_delay_samples": 56
+  },
+  "evaluation": {
+    "status": "locked",
+    "cfo_error_hz": -22.50882234951132,
+    "sfo_error_ppm": -0.024262532390089575,
+    "range_m": 8.400148188296303,
+    "error_cm": 0.014818829630236507,
+    "sign_errors": 0
+  },
+  "channel": {
+    "seed": 4992,
+    "guard": 3701,
+    "tail": 4227,
+    "range_m": 8.4,
+    "snr_db": 4,
+    "loss_db": 57,
+    "cfo_hz": -202000,
+    "sfo_ppm": -18,
+    "phase_deg": 34,
+    "echoes": [
+      [
+        6.85,
+        -4.0,
+        76
+      ],
+      [
+        17.65,
+        -8,
+        -105
+      ]
+    ]
+  },
+  "rtl": {
+    "tx_words": 7560,
+    "rx_lags": 245876,
+    "peak_lag": 112871,
+    "peak_power": 2344668332305,
+    "mismatches": 0,
+    "version": "Verilator 5.048"
+  }
+}
