@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLP 发射链 · 波形与器件仿真</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f3f6f7;--ink:#132c38;--mut:#536b78;--line:#dce5e9;--a:#007c83;--b:#d77a23;--c:#6254bd;--d:#c3423e}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1168px;margin:0 auto;padding:28px 30px 46px}
+header,.row,.opts,.line,.stat,.heading,.badge{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row,.heading,.line{justify-content:space-between}
+header{margin:0 0 22px}h1,h2,h3,p{margin:0}
+h1{font-size:28px;line-height:1.3;font-weight:660;letter-spacing:-.6px}
+h2{font-size:18px;font-weight:630}h3{font-size:15px}
+.kicker{font:600 11px/1.6 ui-monospace,monospace;color:var(--a);letter-spacing:1.7px;margin-bottom:5px}
+.muted,small{color:var(--mut);font-size:12px}.subtitle{margin-top:5px;color:var(--mut);font-size:13px}
+header svg{background:#0e3d49;border-radius:11px;padding:7px;flex:none}
+.heading{justify-content:flex-start;gap:15px}.badge{font-size:12px;padding:6px 13px;background:#e0f0ed;color:#116057;border-radius:6px}
+.badge:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#0d8f79}
+section{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;margin-top:16px}
+.pad{padding:19px 23px}.controls{padding:14px 22px;background:#fff;gap:16px;border-bottom:1px solid var(--line)}
+.opts{gap:10px}.grp{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+button,select{font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+button{background:transparent;border:0;padding:7px 13px}
+button:hover{background:#eef5f5}button:focus-visible,select:focus-visible{outline:2px solid var(--a);outline-offset:-2px}
+button[aria-pressed=true]{background:#124b57;color:#fff}
+select{background:white;border-radius:7px;border:1px solid var(--line);padding:7px 12px}
+.curve{display:grid;grid-template-columns:minmax(0,1fr) 275px}
+.fig{padding:20px 23px 10px;min-width:0}
+aside{background:#f8fafa;border-left:1px solid var(--line);padding:19px 22px 17px}
+.line{padding:9px 0;border-bottom:1px solid var(--line);gap:4px;font-size:13px}
+.line:last-child{border-bottom:none}.strong{font-size:28px;line-height:1.45;font-weight:640;letter-spacing:-1px}
+strong{font-weight:610}.ok{color:#046f65}.bad{color:var(--d)}
+.kpi{margin:10px 0 4px;display:flex;align-items:baseline;gap:7px}
+#info{color:var(--mut);font-size:13px;margin:4px 0;min-height:20px}
+#legend{display:flex;flex-wrap:wrap;gap:10px 18px;min-height:25px;margin-top:8px}
+#legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+#legend i{width:18px;height:0;border-top:2px solid}
+#graph{position:relative;min-height:290px;margin-top:6px}
+svg{font:12px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+#graph svg{display:block;width:100%;touch-action:pan-y}
+#tip{display:none;pointer-events:none;position:absolute;top:22px;background:rgba(19,44,56,.94);color:white;padding:9px 12px;font-size:12px;border-radius:7px;line-height:1.7;font-variant-numeric:tabular-nums}
+#rail{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding:2px 0 4px}
+#rail button{border-radius:6px;font-size:12px;padding:6px 11px;border:1px solid var(--line)}
+#rail button[aria-pressed=true]{color:#00626a;background:#e0f1ef;border-color:#88c7c2}
+#note{color:#355561;padding:13px 23px;font-size:13px;border-top:1px solid var(--line);background:#fbfcfd}
+.pill{font-size:12px;color:var(--a);font-weight:600}
+#desc{margin:13px 0 0;color:var(--mut);font-size:12px}
+.sub{color:#58717d;margin:5px 0 12px;font-size:13px}
+.table{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+th,td{text-align:right;padding:9px 13px;border-bottom:1px solid #e8edef}th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:500;font-size:12px}
+tr:last-child td{border-bottom:none}
+tr.sel{background:#e8f5f3}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.twocol section{min-width:0}
+a{color:var(--a);text-decoration:underline;text-underline-offset:3px}
+footer{color:var(--mut);font-size:12px;line-height:1.9;margin:16px 1px}
+.atom{display:inline-flex;align-items:center;gap:8px}
+#hist{width:100%;height:103px;display:block}
+#more{margin-top:9px;overflow-wrap:anywhere}
+@media(max-width:930px){.curve,.twocol{grid-template-columns:1fr}aside{border-top:1px solid var(--line);border-left:0}.twocol{gap:0}.line{padding:6px 0}.pad{padding:17px 18px}.controls{justify-content:flex-start}aside .facts{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}}
+@media(max-width:570px){main{padding:17px 10px 26px}h1{font-size:21px}header svg{display:none}.heading{gap:0}.subtitle{font-size:12px}header{padding:0 4px;margin-bottom:10px}h2{font-size:16px}.fig,.pad,aside,.controls{padding:14px}.controls,.opts{gap:9px}#rail{gap:4px;margin-top:8px}button,#rail button{padding:7px 9px}aside .facts{display:block}.badge{display:none}#note{padding:10px 14px}th,td{padding:8px}.grp{max-width:100%}#info{font-size:12px}}
+@media print{body,main{background:#fff;padding:0}section{break-inside:avoid}#tip{display:none!important}}
+#isoSlider{accent-color:var(--a);width:min(360px,100%);margin:10px 0;cursor:pointer}
+#isoResult{border-left:3px solid var(--a);padding:8px 14px;background:#eef7f6;margin-bottom:8px}
+#isoValue{color:var(--a);font-weight:620}
+#topo svg{display:block;width:100%;min-width:895px;height:auto}
+#topo{overflow:auto;margin-top:12px}
+summary{cursor:pointer;color:#174e5b;font-weight:600;font-size:16px}
+</style>
+</head>
+<body><main>
+<header>
+ <div class="heading"><svg width="53" height="53" viewBox="0 0 40 40" aria-hidden="true"><path stroke="#73e3ce" stroke-width="2.5" fill="none" d="M0 20h8C14 20 14 4 17 4s3 32 6 32 3-16 10-16h7"/></svg>
+ <div><div class="kicker">SPARKLINK　/　TX SIMULATION</div><h1>SLP 超宽带脉冲发射链</h1><p id="subhead" class="subtitle"></p></div></div>
+ <span class="badge">离线仿真 · 50 Ω 端口</span>
+</header>
+<section>
+ <div class="controls row">
+   <label class="atom"><span class="muted">混频器</span><select id="circuit"><option value="ring">四二极管环</option><option value="macro">50 Ω 行为模型</option></select></label>
+   <div class="opts"><span class="muted">高电平位数</span><div class="grp" id="width"></div></div>
+   <div class="opts"><span class="muted">码片</span><div class="grp" id="sign"></div></div>
+ </div>
+ <div class="curve">
+  <div class="fig">
+   <div class="row"><h2 id="title"></h2><span class="pill" id="tag"></span></div>
+   <div id="info"></div><div id="rail" aria-label="选择观测点"></div>
+   <div id="legend"></div><div id="graph"><svg id="canvas" role="img"></svg><div id="tip"></div></div>
+  </div>
+  <aside aria-live="polite" id="metrics"></aside>
+ </div>
+ <div id="note"></div>
+</section>
+<section class="pad">
+ <details><summary>展开器件等效原理图</summary><div id="topo">@@SVG@@</div></details>
+</section>
+<section class="pad">
+ <div class="row"><h2>脉宽选择</h2><span class="muted" id="selected"></span></div>
+ <p class="sub">固定成形网络，改变连续高电平的长度。判据仅覆盖单脉冲相关、带宽和两个频谱区间。</p>
+ <div class="table" id="compare"></div>
+</section>
+<section class="pad" id="whole">
+ <div class="row"><h2>整帧连续瞬态</h2><span class="muted" id="frameset"></span></div>
+ <p id="fullnote" class="sub"></p>
+ <svg id="frameview" width="100%" height="149" role="img" aria-label="整帧中各码片的带符号峰值"></svg>
+ <div class="table" id="errors"></div>
+ <p class="sub" style="margin:13px 0 0">误差按同一时延、同步段拟合的一组复增益和理想参考计算。空闲本振仅在后处理时扣除，硬件端口仍有泄漏。这是工程诊断值。</p>
+</section>
+<section class="pad" id="leak">
+ <div class="row"><h2>本振泄漏对整帧的影响</h2><span id="isoTitle" class="muted"></span></div>
+ <p id="isoInfo" class="sub"></p>
+ <div class="table" id="powtab"></div>
+ <p class="sub">中心 1 MHz 功率由整帧 I/Q 的离散频谱积分得到，包含该频带中的信号和本振。空闲本振功率来自首个脉冲之前的估计值。</p>
+ <div class="row"><label for="isoSlider">估算行为模型中的 LO → RF 隔离度　<span id="isoValue"></span></label>
+ <input type="range" min="25" max="75" step="0.5" id="isoSlider"></div>
+ <div id="isoResult" aria-live="polite"></div>
+ <p class="sub" id="isoNote"></p>
+</section>
+<section class="pad">
+ <div class="row"><h2>两路 GTX 的时间偏差</h2><span class="muted" id="skewTag"></span></div>
+ <p class="sub" id="skewInfo"></p>
+ <div class="table" id="skews"></div>
+</section>
+<div class="twocol">
+ <section class="pad"><h2>器件容差</h2><p id="tols" class="sub"></p><svg id="hist" role="img" aria-label="数学模型带宽分布"></svg><p id="toltext" class="sub"></p></section>
+ <section class="pad"><h2>二极管失配与本振驱动</h2><p id="drives" class="sub"></p><div id="stress" class="table"></div></section>
+</div>
+<section class="pad">
+ <h2>模型边界与交叉校验</h2>
+ <p id="comparetext" class="sub"></p>
+ <p class="sub">GTX 使用有限边沿的戴维南源。环形混频器采用 SMS7621 结参数和理想变压器，射频带通为有限 Q 谐振器等效电路。未建模 PCB 电磁耦合、封装全寄生、时钟相噪、天线与实物误差。低通容差统计只描述设定的采样范围。</p>
+ <p id="more" class="muted">参照 T/XS 10001-2025 第 6.4、8.6 节　·　<a href="https://www.skyworksinc.com/-/media/A36775836A4E4BA8A92104088692424F.pdf#page=4">Skyworks 表 5</a>　·　<a href="https://www.coilcraft.com/getmedia/353e55d2-1d20-470a-9567-550d989b0e5d/spice_0603hp.pdf">Coilcraft 0603HP</a>　·　<a href="https://www.minicircuits.com/pdfs/ZX05-14-S%2B.pdf">ZX05-14-S+ 指标</a></p>
+</section>
+<footer id="versions"></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), D=JSON.parse($('data').textContent), M=D.summary, C=M.settings;
+const fmt=(x,n=2)=>Number(x).toFixed(n), set=(id,t)=>{$(id).textContent=t};
+const teal='#007c83',amber='#cc681a',purp='#6952c9',red='#bc4338',grey='#536b78',line='#dfe7eb';
+let width=C.width_ui, kind='ring',pol=1, mode=6;
+const stages=['GTX','电阻合成','LC 成形','本振','混频','射频输出','基带包络','频谱','互相关'];
+const titles=['双路串行输出','星形电阻合成','五阶低通与 IF 输入','本振端口','混频器输出','50 Ω 负载上的 RF 电压','发射包络与 Kaiser 参考','单脉冲相对功率谱','与参考波形的归一化互相关'];
+function group(id,labels,values,cb) {
+  const target=$(id);
+  labels.forEach((str,i)=>{const b=document.createElement('button');b.textContent=str;b.type='button';b.value=values[i];b.onclick=()=>{cb(values[i]);show()};target.appendChild(b)});
+}
+const select=(id,value)=>Array.from($(id).children).forEach(b=>b.setAttribute('aria-pressed',b.value===String(value)));
+group('rail',stages,stages.map((_,i)=>i),x=>mode=x);
+group('sign',['+1','−1'],[1,-1],x=>pol=x);
+group('width',['2','4','6','8'],[2,4,6,8],x=>width=x);
+$('circuit').onchange=e=>{kind=e.target.value;show()};
+set('subhead','信道 '+C.channel+'　·　'+fmt(M.fc_mhz/1000,4)+' GHz　·　3.9936 Gbit/s　·　普通测量模式');
+function htmlTable(head,rows,mark=-1){
+  return '<table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map((r,i)=>'<tr class="'+(mark===i?'sel':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function row(k,v){return '<div class="line"><span>'+k+'</span><strong>'+v+'</strong></div>'}
+function text(x,y,s,anchor='middle',color=grey,size=11){
+  return '<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+anchor+'" font-size="'+size+'">'+s+'</text>';
+}
+function ln(x,y,x1,y1,c=line,w=1,dash=''){
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+x1+'" y2="'+y1+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+}
+function rect(x,y,w,h,c,op=1){
+  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" opacity="'+op+'"/>';
+}
+function find(k,w,p){return M.spice.find(m=>m.circuit===k&&m.width_ui===w&&m.pulse===(p===1?0:1))}
+function ref(t){
+  if(Math.abs(t)>3)return 0;
+  let a=1,k=1;
+  for(let j=1;j<=28;j++){k*=25*(1-t*t/9)/(j*j);a+=k}
+  return a/2815.716628466254;
+}
+function plot(series,xlim,ylim,xt,yt,xu,yu,bg){
+  const svg=$('canvas'),box=$('graph'),tip=$('tip');
+  const W=Math.max(236,Math.floor(box.clientWidth)),H=295,L=45,R=W-12,B=252,A=24;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
+  svg.setAttribute('aria-label',titles[mode]+'，横轴单位 '+xu+'，纵轴 '+yu);
+  const x=v=>L+(R-L)*(v-xlim[0])/(xlim[1]-xlim[0]);
+  const y=v=>B-(B-A)*(v-ylim[0])/(ylim[1]-ylim[0]);
+  let s='<defs><clipPath id="plot"><rect x="'+L+'" y="'+A+'" width="'+(R-L)+'" height="'+(B-A)+'"/></clipPath></defs>';
+  s+=text(L,14,yu,'start');
+  for(const v of xt){
+    if(v<xlim[0]||v>xlim[1])continue;
+    s+=ln(x(v),A,x(v),B)+text(x(v),B+17,v,v===xlim[1]?'end':'middle');
+  }
+  for(const v of yt) s+=ln(L,y(v),R,y(v),v===0?'#9cb1b8':line)+text(L-8,y(v)+4,v,'end');
+  s+=text((L+R)/2,H-3,mode===7?'相对载频的频偏 (MHz)':mode===8?'相对最佳对齐点的时延 (ns)':'相对码片中心的时间 (ns)');
+  s+='<g clip-path="url(#plot)">';
+  if(bg)s+=bg(x,y,L,R,A,B);
+  for (const line of series){
+    const d=line.points.map((p,i)=>(i===0?'M':'L')+fmt(x(p[0]),2)+' '+fmt(y(p[1]),2)).join('');
+    s+='<path d="'+d+'" fill="none" stroke="'+line.color+'" stroke-width="'+(line.weight||1.8)+'" stroke-dasharray="'+(line.dash||'')+'" stroke-linejoin="round"/>';
+  }
+  svg.innerHTML=s+'</g><line id="hair" stroke="#527084" y1="'+A+'" y2="'+B+'" stroke-dasharray="3 3" visibility="hidden"/>';
+  $('legend').innerHTML=series.map(z=>'<span><i style="border-color:'+z.color+';border-top-style:'+(z.dash?'dashed':'solid')+'"></i>'+z.name+'</span>').join('');
+  const hair=$('hair');
+  tip.style.display='none';
+  svg.onpointermove=e=>{
+    const p=e.clientX-svg.getBoundingClientRect().left;
+    const f0=(p-L)/(R-L);
+    if(f0<0||f0>1){svg.onpointerleave();return}
+    const v=xlim[0]+(xlim[1]-xlim[0])*f0;
+    const vals=series.map(s=>{
+      const arr=s.points;
+      const k=Math.round((v-arr[0][0])/(arr[arr.length-1][0]-arr[0][0])*(arr.length-1));
+      return s.name+'　'+fmt(arr[Math.max(0,Math.min(arr.length-1,k))][1],mode===8||mode===6?4:2);
+    });
+    hair.setAttribute('visibility','visible');hair.setAttribute('x1',p);hair.setAttribute('x2',p);
+    tip.innerHTML=fmt(v,mode===7?1:3)+' '+xu+'<br>'+vals.join('<br>');
+    tip.style.display='block';
+    tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,p>W/2?p-tip.offsetWidth-9:p+9))+'px';
+  };
+  svg.onpointerleave=()=>{tip.style.display='none';hair.setAttribute('visibility','hidden')};
+}
+function show(){
+  const m=find(kind,width,pol), p=D.series[kind+'_'+width][pol===1?'plus':'minus'];
+  const alt=kind==='macro', sel=alt?'50 Ω 行为模型':'四二极管环', good=m.shape_ok&&m.mask_ok;
+  select('rail',mode);select('sign',pol);select('width',width);
+  set('title',titles[mode]);set('tag',fmt(width/3.9936,3)+' ns 触发脉宽');
+  set('info',[
+    '观测 A 的 P 端与 B 的 N 端。空闲电平为电压变化的参考点。',
+    '三个 16.67 Ω 电阻将正负分支合成为单端脉冲。',
+    '依次为 '+C.lpf_nh_pf.map((v,i)=>v+(i%2?' pF':' nH')).join('、')+'。',
+    '本振源可用功率 '+C.lo_dbm+' dBm。端口电压由实际负载决定。',
+    '混频器输出端口，位于 RF 衰减器和带通滤波器之前。',
+    '保留实际空闲泄漏。两次独立瞬态相减后得到脉冲分量。',
+    '扣除空闲基线后解调。参考曲线按互相关时延对齐。',
+    '以脉冲谱峰为 0 dB。阴影表示超过频谱模板的区域。',
+    '负码片在比较前反号，两个极性使用同一载波相位校准。'
+  ][mode]);
+  const curves=[];
+  function add(name,color,points,dash='',weight=1.9){curves.push({name,color,points,dash,weight})}
+  function signal(k,name,col,dash='',weight=1.8){add(name,col,p.t.map(d=>[d[0],d[k]]),dash,weight)}
+  let xl=[-2,9],yl,xt=[-2,0,2,4,6,8],yt,xu='ns',yu='电压 / mV',bg;
+  if(mode===0){signal(1,'A · P 端',teal);signal(2,'B · N 端',amber);xl=[-1.5,1.5];xt=[-1.5,-1,-.5,0,.5,1,1.5]}
+  if(mode===1)signal(3,'合成端',teal);
+  if(mode===2){signal(4,'成形器输出',teal);signal(5,'混频器 IF 端',amber,'5 3')}
+  if(mode===3){signal(6,'本振电压',purp);xl=[-0.5,0.5];xt=[-.5,-.25,0,.25,.5]}
+  if(mode===4){signal(7,'混频输出',teal,'',1.4);xl=[1,5];xt=[1,2,3,4,5]}
+  if(mode===5){signal(8,'含泄漏的输出',teal,'',1.45);signal(9,'空闲输出',amber,'',1.3);xl=[0,6];xt=[0,1,2,3,4,5,6]}
+  if(mode===6){
+    add('同相分量 I',teal,p.t.map(d=>[d[0],d[11]/m.rf_signal_mv]),'',2.7);
+    add('正交分量 Q',purp,p.t.map(d=>[d[0],d[12]/m.rf_signal_mv]),'',1.55);
+    add('Kaiser 参考',amber,p.t.map(d=>[d[0],pol*ref(d[0]-m.lag_ns)]),'6 5',1.8);
+    yl=pol>0?[-.2,1.1]:[-1.1,.2];yt=[0,.25,.5,.75,1].map(x=>x*pol);yu='归一化幅度';
+  }
+  if(mode===7){
+    xu='MHz';yu='相对功率 / dB';xl=[-800,800];yl=[-65,3];yt=[0,-10,-20,-30,-40,-50,-60];
+    xt=$('graph').clientWidth<500?[-800,-400,0,400,800]:[-800,-600,-400,-200,0,200,400,600,800];
+    add('脉冲频谱',teal,p.s.map((v,i)=>[-1200+2*i,v]),'',2.3);
+    bg=(x,y,l,r,a,b)=>{
+      let z='';
+      for(const [i,j,u] of [[-800,-400,-18],[-400,-325,-10],[325,400,-10],[400,800,-18]])
+        z+=rect(x(i),a,x(j)-x(i),y(u)-a,red,.08)+ln(x(i),y(u),x(j),y(u),red,1.5,'5 3');
+      return z+ln(x(m.left_mhz),y(-10),x(m.right_mhz),y(-10),amber,1.5,'4 3');
+    }
+  }
+  if(mode===8){
+    add('归一化相关',teal,p.corr.map((v,i)=>[i*.02-5,v]),'',2.3);
+    xl=[-5,5];xt=[-5,-3,-1,0,1,3,5];yl=[-.15,1.05];yt=[-.1,0,.1,.5,.92];yu='相关系数';
+    bg=(x,y,l,r,a,b)=>rect(l,y(.1),r-l,y(-.1)-y(.1),teal,.07)+ln(l,y(.92),r,y(.92),amber,1.5,'5 3');
+  }
+  if(!yl){
+    const max=Math.max(...curves.flatMap(v=>v.points.map(q=>Math.abs(q[1]))));
+    const amp=[5,10,20,40,60,80,100,120,150,200,250,300,400,500,600,800,1000].find(x=>x>max)||Math.ceil(max);
+    yl=[-amp*1.05,amp*1.05];yt=[-amp,-amp/2,0,amp/2,amp];
+  }
+  plot(curves,xl,yl,xt,yt,xu,yu,bg);
+  if(mode===7)$('legend').innerHTML+='<span><i style="border-color:'+red+';border-top-style:dashed"></i>模板上限</span><span><i style="border-color:'+amber+';border-top-style:dashed"></i>−10 dB 宽度</span>';
+  $('metrics').innerHTML='<h3>单脉冲结果</h3><div class="kpi"><span class="strong">'+fmt(m.bw_mhz,1)+'</span> MHz</div>'+
+    '<div class="'+(good?'ok':'bad')+'">'+(good?'所检波形项满足阈值':'有波形项未满足阈值')+'</div><div class="facts">'+
+    row('峰值相关系数',fmt(m.rho,5))+row('相关 ≥ 0.92',fmt(m.t92_ns,3)+' ns')+row('最大旁瓣',fmt(m.sidelobe,4))+
+    row('频偏 325–400 MHz',fmt(m.near_db,1)+' dB')+row('频偏 > 400 MHz',fmt(m.far_db,1)+' dB')+
+    row('包络峰值',fmt(m.rf_signal_mv,2)+' mV')+row('空闲输出功率',fmt(m.lo_feedthrough_dbm,1)+' dBm')+'</div>'+
+    '<p id="desc">基于扣除空闲基线后的独立脉冲。频谱检查范围为 0–40 GHz，图中显示载频附近。</p>';
+  set('note','所选工况的带宽'+(m.bw_mhz>=500?'高于':'低于')+' 500 MHz 门限 '+fmt(Math.abs(m.bw_mhz-500),1)+' MHz。'+
+        (mode===7?'橙线连接主瓣两侧的 −10 dB 交点。':'切换观测点可沿发射链检查各节点电压和波形。'));
+  set('selected',sel+'　/　'+(pol===1?'正码片':'负码片'));
+  const rows=[2,4,6,8].map(w=>{
+    const z=find(kind,w,pol);
+    return [w+' UI',fmt(w/3.9936,3),fmt(z.bw_mhz,1),fmt(z.rho,5),fmt(z.t92_ns,3),fmt(z.sidelobe,4),
+            '<span class="'+(z.mask_ok&&z.shape_ok?'ok':'bad')+'">'+(!z.shape_ok?'相关不满足':z.bw_mhz<500?'带宽不足':!z.mask_ok?'频谱越界':'满足')+'</span>'];
+  });
+  $('compare').innerHTML=htmlTable(['高电平','脉宽 / ns','带宽 / MHz','峰值相关','主瓣 / ns','最大旁瓣','所检项'],rows,[2,4,6,8].indexOf(width));
+}
+function extra(){
+  const nominal=C.width_ui,base=find('ring',nominal,1),mc=M.tolerance,bw=mc.stats.bw_mhz;
+  const f=M.frame;
+  $('whole').hidden=!f;
+  $('leak').hidden=!f;
+  set('skewTag','固定 '+nominal+' UI　·　四二极管环');
+  set('skewInfo','B 路相对电平 '+C.b_gain_db+' dB。两路包络按数字码片中心对齐，直接相加后取能量范数与正脉冲之比。结果同时包含增益和时延误差。');
+  $('skews').innerHTML=htmlTable(['B 路延迟 / ps','相关峰时差 / ps','包络峰值比 B/A / dB','正负脉冲抵消误差'],
+    M.skew_tests.map(r=>[fmt(r.skew_ps,1),fmt(r.relative_lag_ps,1),fmt(r.peak_ratio_db,3),fmt(r.polarity_error_pct)+'%']),2);
+
+  if(f){
+    set('frameset','固定 '+nominal+' UI　·　四二极管环　·　'+fmt(f.duration_us,3)+' μs');
+    set('fullnote','每根竖线表示一个非零码片，经扣除空闲本振后取包络峰值，正负号来自发送序列。共 '+f.pulse_count+' 个脉冲，50 Ω 上的整帧平均功率为 '+fmt(f.rf_dbm,2)+' dBm，含本振泄漏。');
+    const mac=M.frame_macro, est=M.isolation_estimate;
+    set('isoTitle','固定 '+nominal+' UI　·　两次独立整帧瞬态');
+    set('isoInfo','环形模型采用理想变压器，D4 失配 '+C.ring_d4_mismatch_pct+'%。行为模型设定 '+C.isolation_db+' dB 隔离度。两个工况的端口阻抗和漏泄路径均有差别。');
+    $('powtab').innerHTML=htmlTable(['混频器','整帧平均 / dBm','扣除本振后 / dBm','空闲本振 / dBm','中心 1 MHz / dBm'],
+       [['四二极管环',f],['50 Ω 行为模型',mac]].map(([k,a])=>[k,fmt(a.rf_dbm),fmt(a.signal_dbm),fmt(a.lo_dbm),fmt(a.center_mhz_dbm)]));
+    const slider=$('isoSlider');
+    if(!slider.oninput)slider.value=C.isolation_db;
+    function iso(){
+      const g=Number(slider.value),ratio=est.ratio*10**((C.isolation_db-g)/20);
+      const err=(z,worst=false)=>fmt(100*Math.sqrt(Math.max(0,z.mean_square+ratio**2+2*ratio*(worst?z.worst_projection:z.projection))),2)+'%';
+      set('isoValue',fmt(g,1)+' dB');
+      set('isoResult','输出泄漏约 '+fmt(mac.lo_dbm+C.isolation_db-g,2)+' dBm。按设定相位估计，SYNC 误差为 '+err(est.sync)+'，CTS 误差为 '+err(est.cts)+'。任意泄漏相位下，CTS 最坏值为 '+err(est.cts,true)+'。');
+    }
+    slider.oninput=iso;iso();
+    set('isoNote','滑块只缩放已有仿真的本振相量，其他误差和增益不变。'+(est.target_25_pct_db==null?'扣除本振后已有字段的误差达到 25%。':'若以两段误差均不超过 25% 为工程目标，在任意泄漏相位下估算需约 '+fmt(est.target_25_pct_db,1)+' dB 隔离度。')+'未计入硬件裕量。');
+    const el=$('frameview'),W=el.clientWidth,L=39,R=W-8,A=31,B=116,mid=(A+B)/2;
+    const x=t=>L+(R-L)*t/f.duration_us;
+    const amp=Math.ceil(Math.max(...D.frame.peaks.map(p=>Math.abs(p[1])))/5)*5;
+    const y=v=>mid-(mid-A)*v/amp;
+    const split=x(f.duration_us*C.sync_symbols/(C.sync_symbols+C.cts_symbols));
+    let frame=rect(L,A,split-L,B-A,teal,.04)+rect(split,A,R-split,B-A,purp,.04);
+    frame+=text((L+split)/2,17,'SYNC','middle',teal,12)+text((split+R)/2,17,'CTS','middle',purp,12);
+    frame+=text(L-6,17,'mV','end');
+    for(const g of [-amp,0,amp])frame+=ln(L,y(g),R,y(g))+text(L-6,y(g)+4,g,'end');
+    for(const [t,v] of D.frame.peaks)frame+=ln(x(t),mid,x(t),y(v),x(t)<split?teal:purp,Math.max(.55,Math.min(1.2,(R-L)/f.pulse_count*.55)));
+    frame+=ln(split,A,split,B,grey,1,'4 3')+text(L,135,'0','start')+text(R,135,fmt(f.duration_us,3)+' μs','end');
+    if(split>L+56&&split<R-96)frame+=text(split,135,fmt(C.sync_symbols*f.duration_us/(C.sync_symbols+C.cts_symbols),3));
+    el.innerHTML=frame;
+    $('errors').innerHTML=htmlTable(['混频器','字段','符号数','含泄漏 NRMSE','扣除空闲本振后'],
+      [['四二极管环',f],['50 Ω 行为模型',mac]].flatMap(([name,r])=>[
+       [name,'SYNC',C.sync_symbols,fmt(r.sync.raw_error_pct)+'%',fmt(r.sync.idle_subtracted_pct)+'%'],
+       [name,'CTS',C.cts_symbols,fmt(r.cts.raw_error_pct)+'%',fmt(r.cts.idle_subtracted_pct)+'%']]));
+  }
+  set('tols','固定 '+nominal+' UI 正脉冲，解析模型独立采样 '+mc.count+' 次。低通 L、C 分别变化 ±2%，带通中心 ±40 MHz、带宽 ±5%、Q 值 ±10%。');
+  const hm=$('hist'),W=hm.clientWidth,l=14,r=W-13,n=16,step=(r-l)/n;
+  const cnt=Array(n).fill(0);
+  D.bandwidths.forEach(v=>cnt[Math.min(n-1,Math.floor(n*(v-bw[0])/Math.max(1e-10,bw[4]-bw[0])))]++);
+  let bar=ln(l,79,r,79);
+  const hmax=Math.max(...cnt);
+  cnt.forEach((v,i)=>{
+    const h=58*v/hmax,x=l+step*i;
+    bar+='<g><title>'+v+' 次</title>'+rect(x+1,79-h,step-2,h,teal,.75)+'</g>';
+    if(v>0&&step>17)bar+=text(x+step/2,74-h,v);
+  });
+  bar+=text(l,96,fmt(bw[0],1),'start')+text(W/2,96,'−10 dB 带宽 / MHz')+text(r,96,fmt(bw[4],1),'end');
+  hm.innerHTML=bar;
+  set('toltext','中位数 '+fmt(bw[2],1)+' MHz，5% 至 95% 分位区间 '+fmt(bw[1],1)+' 至 '+fmt(bw[3],1)+' MHz。'+mc.ok+' 组满足所检项。样本分布不能直接推算生产良率。');
+  set('drives','固定 '+nominal+' UI 正脉冲。D4 的串联电阻与零偏结电容同步变化。理想对称时仅余仿真数值误差。');
+  const [half,ideal,bad,low,high]=M.ring_variations;
+  const z=[['匹配',ideal],['D4 +'+C.ring_d4_mismatch_pct+'% · '+C.lo_dbm+' dBm',base],['D4 +5%',bad],['LO +4 dBm',low],['LO +10 dBm',high]];
+  $('stress').innerHTML=htmlTable(['工况','带宽 / MHz','空闲 / dBm'],z.map(([name,v])=>[name,fmt(v.bw_mhz,1),v.lo_feedthrough_dbm<-180?'数值底噪':fmt(v.lo_feedthrough_dbm,1)]),1);
+  set('comparetext',(M.rtl_verified?'Verilator 已核对全部四种脉宽的双路字流。':'本次使用 Python 生成字流，未运行 RTL。')+'标称 '+nominal+' UI 时，解析模型和匹配混频器瞬态的 IF、RF 电压归一化误差分别为 '+fmt(M.independent_check.if_nrmse_pct,3)+'% 和 '+fmt(M.independent_check.rf_nrmse_pct,3)+'%。二极管环最大步长由 '+C.spice_step_ps+' ps 减半后，带宽改变 '+fmt(M.convergence_bw_delta_mhz,3)+' MHz。');
+  set('versions','Python '+M.tools.python+'　·　NumPy '+M.tools.numpy+'　·　'+M.tools.ngspice.replace(/^\*+\s*/,'').split(' ')[0]+(M.tools.verilator?'　·　'+M.tools.verilator.split(' ').slice(0,2).join(' '):'')+'　·　模拟数据，未经硬件验证');
+}
+function render(){show();extra()}
+render();
+window.addEventListener('resize',render);
+</script>
+</body>
+</html>

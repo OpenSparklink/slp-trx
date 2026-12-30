@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 855" width="1240" height="855" role="img" aria-label="SLP 发射链仿真等效原理图">
+<rect width="1240" height="855" fill="white"/>
+<rect x="8" y="8" width="1224" height="41" fill="#f4f8f8" stroke="#e5eeee" stroke-width="1.5" rx="7"/>
+<text x="23" y="35" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="19" text-anchor="start" fill="#007c83">01　双路串行激励、无源合成与脉冲成形</text>
+<text x="1214" y="34" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="end" fill="#274651">3.9936 Gbit/s　·　50 Ω 系统　·　脉冲相对空闲态计量</text>
+<rect x="25" y="80" width="92" height="50" fill="white" stroke="#c1d7d9" stroke-width="1.5" rx="7"/>
+<text x="71" y="111" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="17" text-anchor="middle" fill="#007c83">A · P</text>
+<path d="M117 105H138m60 0h20m60 0h70m60 0h29V158" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(168 105) rotate(0)">
+<path d="M-30 0h9l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="168" y="87" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">50 Ω</text>
+<g transform="translate(248 105) rotate(0)">
+<path d="M-30 0h26m0 -12v24m8 -24v24m0 -12h26" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="248" y="87" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">100 nF</text>
+<g transform="translate(378 105) rotate(0)">
+<path d="M-30 0h9l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="378" y="87" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">16.67 Ω</text>
+<text x="312" y="90" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="620" font-size="15" text-anchor="middle" fill="#007c83">ap</text>
+<circle cx="312" cy="105" r="4" fill="#007c83"/>
+<rect x="25" y="186" width="92" height="50" fill="white" stroke="#c1d7d9" stroke-width="1.5" rx="7"/>
+<text x="71" y="217" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="17" text-anchor="middle" fill="#007c83">B · N</text>
+<path d="M117 211H138m60 0h20m60 0h70m60 0h29V158" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(168 211) rotate(0)">
+<path d="M-30 0h9l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="168" y="193" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">50 Ω</text>
+<g transform="translate(248 211) rotate(0)">
+<path d="M-30 0h26m0 -12v24m8 -24v24m0 -12h26" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="248" y="193" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">100 nF</text>
+<g transform="translate(378 211) rotate(0)">
+<path d="M-30 0h9l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="378" y="193" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">16.67 Ω</text>
+<text x="312" y="196" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="620" font-size="15" text-anchor="middle" fill="#007c83">bn</text>
+<circle cx="312" cy="211" r="4" fill="#007c83"/>
+<circle cx="437" cy="158" r="4" fill="#007c83"/>
+<path d="M437 158h21m60 0h64m60 0h82m60 0h82m60 0h84m80 0h54" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(488 158) rotate(0)">
+<path d="M-30 0h9l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="488" y="134" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">16.67 Ω</text>
+<text x="552" y="143" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="620" font-size="15" text-anchor="middle" fill="#007c83">comb</text>
+<circle cx="552" cy="158" r="4" fill="#007c83"/>
+<g transform="translate(612 158) rotate(0)">
+<path d="M-30 0h6a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0h6" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="612" y="127" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">120 nH</text>
+<circle cx="683" cy="158" r="4" fill="#007c83"/>
+<path d="M683 158v8m0 60v3" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(683 196) rotate(90)">
+<path d="M-30 0h26m0 -12v24m8 -24v24m0 -12h26" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="703" y="201" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="start" fill="#274651">18 pF</text>
+<path d="M683 229v7m-12 0h24m-20 5h16m-12 5h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(754 158) rotate(0)">
+<path d="M-30 0h6a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0h6" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="754" y="127" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">47 nH</text>
+<circle cx="825" cy="158" r="4" fill="#007c83"/>
+<path d="M825 158v8m0 60v3" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(825 196) rotate(90)">
+<path d="M-30 0h26m0 -12v24m8 -24v24m0 -12h26" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="845" y="201" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="start" fill="#274651">13 pF</text>
+<path d="M825 229v7m-12 0h24m-20 5h16m-12 5h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(896 158) rotate(0)">
+<path d="M-30 0h6a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0h6" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="896" y="127" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">18 nH</text>
+<text x="966" y="143" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="620" font-size="15" text-anchor="middle" fill="#007c83">shaped</text>
+<circle cx="966" cy="158" r="4" fill="#007c83"/>
+<rect x="1010" y="132" width="80" height="52" fill="white" stroke="#c1d7d9" stroke-width="1.5" rx="7"/>
+<text x="1050" y="155" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">π 衰减</text>
+<text x="1050" y="175" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="14" text-anchor="middle" fill="#007c83">3 dB</text>
+<rect x="1144" y="144" width="52" height="28" fill="#e7f6f3" stroke="#007c83" stroke-width="1.5" rx="7"/>
+<text x="1170" y="164" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="610" font-size="15" text-anchor="middle" fill="#007c83">ifp</text>
+<text x="28" y="267" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="start" fill="#274651">A 的 N 端与 B 的 P 端各接 50 Ω。图中合并了电感寄生支路、电容 ESR 和 ESL，独立网表保留这些参数。</text>
+<rect x="8" y="286" width="1224" height="41" fill="#f4f8f8" stroke="#e5eeee" stroke-width="1.5" rx="7"/>
+<text x="23" y="313" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="19" text-anchor="start" fill="#007c83">02　双平衡混频器与本振</text>
+<text x="1214" y="312" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="end" fill="#274651">四只肖特基二极管　·　每个结串联 0.45 nH　·　同名端口相连</text>
+<circle cx="79" cy="464" r="23" fill="white" stroke="#274651" stroke-width="2"/>
+<path d="M63 464q8 -24 16 0t16 0" stroke="#b76021" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<path d="M56 464H39v25M102 464h20m60 0h61" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<path d="M39 489v7m-12 0h24m-20 5h16m-12 5h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(152 464) rotate(0)">
+<path d="M-30 0h9l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="152" y="445" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">50 Ω</text>
+<text x="78" y="422" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="17" text-anchor="middle" fill="#b76021">LO</text>
+<text x="212" y="449" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="620" font-size="15" text-anchor="middle" fill="#007c83">lo</text>
+<circle cx="212" cy="464" r="4" fill="#007c83"/>
+<text x="130" y="555" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="16" text-anchor="middle" fill="#274651">7.9872 GHz　+7 dBm</text>
+<rect x="243" y="386" width="110" height="156" fill="white" stroke="#c1d7d9" stroke-width="1.5" rx="7"/>
+<text x="298" y="418" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="16" text-anchor="middle" fill="#007c83">T1</text>
+<text x="298" y="460" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="16" text-anchor="middle" fill="#274651">1 ∶ 2</text>
+<text x="298" y="485" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="14" text-anchor="middle" fill="#274651">理想变压器</text>
+<text x="298" y="512" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="14" text-anchor="middle" fill="#274651">中心抽头</text>
+<rect x="870" y="386" width="110" height="156" fill="white" stroke="#c1d7d9" stroke-width="1.5" rx="7"/>
+<text x="925" y="418" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="16" text-anchor="middle" fill="#007c83">T2</text>
+<text x="925" y="460" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="16" text-anchor="middle" fill="#274651">1 ∶ 2</text>
+<text x="925" y="485" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="14" text-anchor="middle" fill="#274651">理想变压器</text>
+<text x="925" y="512" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="14" text-anchor="middle" fill="#274651">中心抽头</text>
+<path d="M353 402H501M353 464h30v22" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<path d="M383 486v7m-12 0h24m-20 5h16m-12 5h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<path d="M501 402H585m60 0H729V434m0 60v32H645m-60 0H501V494m0 -60V402" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(615 402) rotate(0)">
+<path d="M-30 0h60M8 -10v20" stroke="#b76021" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<path d="M-8 -10v20L8 0z" stroke="#b76021" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="#b76021"/>
+</g>
+<text x="615" y="383" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="15" text-anchor="middle" fill="#b76021">D1</text>
+<g transform="translate(729 464) rotate(90)">
+<path d="M-30 0h60M8 -10v20" stroke="#b76021" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<path d="M-8 -10v20L8 0z" stroke="#b76021" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="#b76021"/>
+</g>
+<text x="758" y="469" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="15" text-anchor="middle" fill="#b76021">D2</text>
+<g transform="translate(615 526) rotate(180)">
+<path d="M-30 0h60M8 -10v20" stroke="#b76021" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<path d="M-8 -10v20L8 0z" stroke="#b76021" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="#b76021"/>
+</g>
+<text x="615" y="555" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="15" text-anchor="middle" fill="#b76021">D3</text>
+<g transform="translate(501 464) rotate(270)">
+<path d="M-30 0h60M8 -10v20" stroke="#b76021" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<path d="M-8 -10v20L8 0z" stroke="#b76021" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="#b76021"/>
+</g>
+<text x="470" y="469" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="15" text-anchor="middle" fill="#b76021">D4</text>
+<circle cx="501" cy="402" r="4" fill="#007c83"/>
+<text x="483" y="391" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="15" text-anchor="middle" fill="#007c83">lp</text>
+<circle cx="729" cy="402" r="4" fill="#007c83"/>
+<text x="747" y="391" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="15" text-anchor="middle" fill="#007c83">rp</text>
+<circle cx="729" cy="526" r="4" fill="#007c83"/>
+<text x="747" y="547" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="15" text-anchor="middle" fill="#007c83">ln</text>
+<circle cx="501" cy="526" r="4" fill="#007c83"/>
+<text x="483" y="547" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="15" text-anchor="middle" fill="#007c83">rn</text>
+<path d="M353 526h45M729 402H870M870 526h-50M870 464h-45M980 464h55m80 0h38" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<circle cx="501" cy="526" r="4" fill="#007c83"/>
+<rect x="398" y="512" width="52" height="28" fill="#e7f6f3" stroke="#007c83" stroke-width="1.5" rx="7"/>
+<text x="424" y="532" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="610" font-size="15" text-anchor="middle" fill="#007c83">ln</text>
+<rect x="768" y="512" width="52" height="28" fill="#e7f6f3" stroke="#007c83" stroke-width="1.5" rx="7"/>
+<text x="794" y="532" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="610" font-size="15" text-anchor="middle" fill="#007c83">rn</text>
+<rect x="773" y="450" width="52" height="28" fill="#e7f6f3" stroke="#007c83" stroke-width="1.5" rx="7"/>
+<text x="799" y="470" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="610" font-size="15" text-anchor="middle" fill="#007c83">ifp</text>
+<text x="1008" y="449" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="620" font-size="15" text-anchor="middle" fill="#007c83">mix</text>
+<circle cx="1008" cy="464" r="4" fill="#007c83"/>
+<rect x="1035" y="438" width="80" height="52" fill="white" stroke="#c1d7d9" stroke-width="1.5" rx="7"/>
+<text x="1075" y="461" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">π 衰减</text>
+<text x="1075" y="481" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="14" text-anchor="middle" fill="#007c83">3 dB</text>
+<rect x="1153" y="450" width="52" height="28" fill="#e7f6f3" stroke="#007c83" stroke-width="1.5" rx="7"/>
+<text x="1179" y="470" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="610" font-size="15" text-anchor="middle" fill="#007c83">feed</text>
+<text x="615" y="469" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="16" text-anchor="middle" fill="#b76021">SMS7621</text>
+<text x="28" y="590" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="start" fill="#274651">T1 两端为 lp、ln，中心接地。T2 两端为 rp、rn，中心接 IF。二极管沿环依次导通的正方向为 lp → rp → ln → rn → lp。</text>
+<rect x="8" y="610" width="1224" height="41" fill="#f4f8f8" stroke="#e5eeee" stroke-width="1.5" rx="7"/>
+<text x="23" y="637" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="19" text-anchor="start" fill="#007c83">03　射频带通与 50 Ω 负载</text>
+<text x="1214" y="636" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="end" fill="#274651">有限 Q 谐振器等效电路　·　中心 7.9872 GHz　·　Q = 70</text>
+<rect x="32" y="708" width="52" height="28" fill="#e7f6f3" stroke="#007c83" stroke-width="1.5" rx="7"/>
+<text x="58" y="728" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="610" font-size="15" text-anchor="middle" fill="#007c83">feed</text>
+<path d="M84 722h41m60 0h57m60 0h57m60 0H735m60 0h57m60 0h57m60 0H1150v9" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(155 722) rotate(0)">
+<path d="M-30 0h9l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="155" y="698" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">2.85 Ω</text>
+<g transform="translate(272 722) rotate(0)">
+<path d="M-30 0h6a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0h6" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="272" y="698" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">3.979 nH</text>
+<g transform="translate(389 722) rotate(0)">
+<path d="M-30 0h26m0 -12v24m8 -24v24m0 -12h26" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="389" y="698" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">0.0998 pF</text>
+<g transform="translate(765 722) rotate(0)">
+<path d="M-30 0h9l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="765" y="698" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">2.85 Ω</text>
+<g transform="translate(882 722) rotate(0)">
+<path d="M-30 0h6a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0h6" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="882" y="698" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">3.979 nH</text>
+<g transform="translate(999 722) rotate(0)">
+<path d="M-30 0h26m0 -12v24m8 -24v24m0 -12h26" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<text x="999" y="698" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">0.0998 pF</text>
+<circle cx="470" cy="722" r="4" fill="#007c83"/>
+<path d="M470 722v9" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(470 761) rotate(90)">
+<path d="M-30 0h6a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0h6" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<path d="M470 791v7m-12 0h24m-20 5h16m-12 5h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<text x="470" y="836" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">0.125 nH</text>
+<circle cx="579" cy="722" r="4" fill="#007c83"/>
+<path d="M579 722v9" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(579 761) rotate(90)">
+<path d="M-30 0h26m0 -12v24m8 -24v24m0 -12h26" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<path d="M579 791v7m-12 0h24m-20 5h16m-12 5h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<text x="579" y="836" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">3.183 pF</text>
+<circle cx="688" cy="722" r="4" fill="#007c83"/>
+<path d="M688 722v9" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(688 761) rotate(90)">
+<path d="M-30 0h9l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<path d="M688 791v7m-12 0h24m-20 5h16m-12 5h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<text x="688" y="836" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">438.2 Ω</text>
+<circle cx="1150" cy="722" r="4" fill="#007c83"/>
+<path d="M1150 722v9" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<g transform="translate(1150 761) rotate(90)">
+<path d="M-30 0h9l4 -7 7 14 7 -14 7 14 7 -14 7 14 4 -7h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+</g>
+<path d="M1150 791v7m-12 0h24m-20 5h16m-12 5h8" stroke="#274651" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
+<text x="1150" y="836" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">50 Ω</text>
+<text x="1090" y="707" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="620" font-size="15" text-anchor="middle" fill="#007c83">rf</text>
+<circle cx="1090" cy="722" r="4" fill="#007c83"/>
+<text x="892" y="788" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="16" text-anchor="middle" fill="#b76021">等效值用于频响计算</text>
+<text x="892" y="812" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="450" font-size="15" text-anchor="middle" fill="#274651">实板需替换为滤波器 S 参数</text>
+</svg>

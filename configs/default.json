@@ -1,0 +1,12 @@
+{
+  "ui_per_chip": 8, "width_ui": 4, "channel": 60,
+  "sync_symbols": 16, "cts_symbols": 16,
+  "rise_ps": 60, "skew_b_ps": 20, "b_gain_db": -0.15,
+  "vpp_diff": 0.8, "ac_cap_nf": 100, "ac_esl_nh": 0.4, "ac_esr_ohm": 0.05,
+  "lpf_nh_pf": [120, 18, 47, 13, 18], "capacitor_esr_ohm": 0.06, "capacitor_esl_nh": 0.3,
+  "coil_fit_mhz": 250, "if_pad_db": 3, "rf_pad_db": 3,
+  "lo_dbm": 7, "lo_phase_deg": 0, "ring_nlo": 2, "ring_nrf": 2, "ring_d4_mismatch_pct": 2,
+  "conversion_loss_db": 6.7, "isolation_db": 35, "feedthrough_phase_deg": 35,
+  "bpf_center_mhz": 7987.2, "bpf_bw_mhz": 2000, "bpf_q": 70,
+  "spice_step_ps": 1, "seed": 4992, "corners": 200
+}

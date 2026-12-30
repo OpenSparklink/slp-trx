@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.sv text eol=lf
+*.cir text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
