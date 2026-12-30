@@ -1,4 +1,4 @@
-# SLP 收发模型与实测数据接口
+# SLP TRX 收发模型与实测数据接口
 
 [工程首页](../README.md) · [默认配置](../configs/trx.json) · [宽带配置](../configs/trx-wide.json) · [参考结果](reference/trx-summary.json) · [发射电路推导](model-and-simulation.md)
 

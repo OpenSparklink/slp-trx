@@ -1,8 +1,8 @@
-# OpenSparkLink · SLP TX / RX 收发与定位实验室
+# OpenSparkLink · SLP TRX 收发与定位实验室
 
 [收发模型与接口](docs/transceiver.md) · [普通测量帧配置](configs/trx.json) · [收发参考结果](docs/reference/trx-summary.json) · [GTX 发射电路](docs/model-and-simulation.md) · [收发回环网表](docs/reference/trx_2ps.cir)
 
-本工程从星闪超宽带脉冲普通测量帧出发，生成双路 GTX 字流或复基带波形，经过多径信道与接收机，完成同步、测距、测角、信道拼接与多普勒估计。可以分别运行发射和接收，读入外部 I/Q 或两端的时间戳，也可以用 ngspice 和 Verilator 复核信号链。
+`slp-trx` 从星闪超宽带脉冲普通测量帧出发，生成双路 GTX 字流或复基带波形，经过多径信道与接收机，完成同步、测距、测角、信道拼接与多普勒估计。可以分别运行发射和接收，读入外部 I/Q 或两端的时间戳，也可以用 ngspice 和 Verilator 复核信号链。
 
 **本机和收发 ZIP** 可直接打开 [主报告](runs/reference/index.html)、[整帧有线回环](runs/wired/index.html)、[宽带示例](runs/wide/index.html) 和 [原发射链报告](results/index.html)。HTML 内含数据，断网可用。Git 只跟踪源码和小型参考快照，首次检出时请按下面的命令生成报告。
 
@@ -94,7 +94,7 @@ Verilator 需要 C++ 编译器和 make。macOS 可用 `brew install ngspice veri
 ./run.sh --package --trx
 ~~~
 
-`dist/SLP_TRX_simulation.zip` 包含工程、收发与原发射报告、可重放波形、测试向量和网表。原始求解器文件、缓存和 Git 历史留在本机。`./run.sh --package` 继续生成原发射结果包。未指定子命令的 `./run.sh` 延用发射链全量仿真，更新 `spice/` 与 `results/`。
+`dist/SLP_TRX_simulation.zip` 解压到 `slp-trx/`，包含工程、收发与原发射报告、可重放波形、测试向量和网表。原始求解器文件、缓存和 Git 历史留在本机。`./run.sh --package` 继续生成原发射结果包。未指定子命令的 `./run.sh` 延用发射链全量仿真，更新 `spice/` 与 `results/`。
 
 ## 代码入口
 

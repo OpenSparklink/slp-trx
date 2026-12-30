@@ -103,7 +103,7 @@ def main():
             for path in files:
                 if path.resolve() != path:
                     raise ValueError(f"Unexpected symlink in distribution: {path}")
-                archive.write(path, "slp-gtx-tx/" + path.relative_to(ROOT).as_posix())
+                archive.write(path, "slp-trx/" + path.relative_to(ROOT).as_posix())
         with zipfile.ZipFile(temp) as archive:
             if archive.testzip() is not None:
                 raise ValueError("Archive checksum failed")

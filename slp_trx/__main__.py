@@ -1,4 +1,4 @@
-"""SLP TX/RX lab. Local files only. No radio device is opened."""
+"""OpenSparkLink SLP TRX lab. Local files only. No radio device is opened."""
 
 import argparse
 import json
